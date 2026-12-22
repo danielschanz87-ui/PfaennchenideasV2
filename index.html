@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Pfännchen">
+<meta name="theme-color" content="#2f4a3a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<title>Pfännchen Ideas</title>
+<style>
+  :root {
+    --linen: #f5ecdd;
+    --cream: #fffaf1;
+    --forest: #2f4a3a;
+    --sage: #7d9a7a;
+    --sage-light: #dfe6d6;
+    --terracotta: #c95c2e;
+    --gold: #d9a441;
+    --cocoa: #5a3b28;
+    --muted: #8a7666;
+    --line: #e4d6c0;
+    --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    --sans: 'Quicksand', -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; color: var(--cocoa); font-family: var(--sans);
+    -webkit-font-smoothing: antialiased; min-height: 100%; }
+  body {
+    background-color: var(--linen);
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(125,154,122,.12) 0 90px, transparent 91px),
+      radial-gradient(circle at 92% 30%, rgba(201,92,46,.08) 0 120px, transparent 121px),
+      radial-gradient(circle at 20% 80%, rgba(217,164,65,.09) 0 70px, transparent 71px),
+      radial-gradient(rgba(47,74,58,.05) 1px, transparent 1.5px);
+    background-size: auto, auto, auto, 18px 18px;
+  }
+
+  header {
+    position: sticky; top: 0; z-index: 5;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: calc(env(safe-area-inset-top) + 14px) 20px 14px;
+    background: var(--forest); color: var(--cream);
+    box-shadow: 0 4px 18px rgba(47,74,58,.25);
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand-mark { width: 34px; height: 34px; flex: 0 0 auto; }
+  h1 { font-family: var(--serif); font-size: 27px; font-weight: 600; margin: 0; letter-spacing: .2px; }
+  h1 em { color: var(--gold); font-style: italic; font-weight: 500; }
+
+  main { max-width: 640px; margin: 0 auto; padding: 22px 16px 150px; }
+
+  .card {
+    position: relative;
+    background: var(--cream); border: 1px solid var(--line); border-radius: 22px;
+    padding: 18px; margin-bottom: 16px;
+    box-shadow: 0 6px 18px rgba(90,59,40,.07);
+  }
+  /* boho arch shape for suggestion cards */
+  .card.arch { border-radius: 140px 140px 22px 22px; padding: 42px 22px 22px; text-align: center; }
+  .card.arch .ing { text-align: left; }
+
+  h2 { font-family: var(--serif); font-size: 21px; font-weight: 600; margin: 0 0 12px; color: var(--forest); }
+  h2::before { content: "✦ "; color: var(--gold); font-size: .8em; }
+  h3 { font-family: var(--serif); font-size: 27px; font-weight: 600; margin: 0 0 10px; color: var(--forest); line-height: 1.15; }
+  .label { display: block; font-size: 13px; color: var(--muted); margin: 0 0 6px; font-weight: 600; }
+
+  .btn {
+    appearance: none; border: 0; border-radius: 999px; padding: 14px 20px;
+    font: inherit; font-size: 16px; font-weight: 700; letter-spacing: .2px;
+    background: var(--forest); color: var(--cream); width: 100%; cursor: pointer;
+    box-shadow: 0 4px 12px rgba(47,74,58,.25);
+  }
+  .btn.accent { background: var(--terracotta); box-shadow: 0 4px 12px rgba(201,92,46,.3); }
+  .btn.secondary { background: transparent; color: var(--forest); border: 1.5px solid var(--sage); box-shadow: none; }
+  .btn.small { width: auto; padding: 10px 16px; font-size: 15px; }
+  .btn:disabled { opacity: .5; }
+  .btn.icon-only { width: 42px; height: 42px; padding: 0; font-size: 18px; display: inline-grid; place-items: center;
+    background: rgba(255,250,241,.12); color: var(--cream); box-shadow: none; border: 1px solid rgba(255,250,241,.35); }
+
+  input, textarea, select {
+    width: 100%; font: inherit; font-size: 16px; padding: 12px 14px; color: var(--cocoa);
+    border-radius: 14px; border: 1px solid var(--line); background: #fff;
+  }
+  input:focus, textarea:focus, select:focus { outline: 2px solid var(--sage-light); border-color: var(--sage); }
+  textarea { min-height: 110px; resize: vertical; }
+  .row { display: flex; gap: 10px; align-items: end; }
+  .row > * { flex: 1; min-width: 0; }
+  .row > .shrink { flex: 0 0 auto; }
+
+  .thumbs { display: flex; gap: 10px; overflow-x: auto; margin-top: 14px; padding-bottom: 4px; }
+  .thumbs img { height: 92px; border-radius: 60px 60px 14px 14px; border: 3px solid var(--cream);
+    box-shadow: 0 2px 8px rgba(90,59,40,.2); object-fit: cover; flex: 0 0 auto; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { background: var(--sage-light); color: var(--forest); border-radius: 999px; padding: 6px 8px 6px 13px;
+    font-size: 14px; font-weight: 600; display: inline-flex; gap: 6px; align-items: center; }
+  .chip button { border: 0; background: none; color: var(--muted); font-size: 18px; line-height: 1; padding: 0 4px; cursor: pointer; }
+
+  .theme { font-family: var(--sans); color: var(--terracotta); font-weight: 700; font-size: 12px;
+    text-transform: uppercase; letter-spacing: .14em; margin-bottom: 4px; }
+  .divider { display: block; margin: 0 auto 12px; width: 120px; height: 10px; opacity: .85; }
+  ul.ing { margin: 0 0 12px; padding-left: 20px; line-height: 1.7; }
+  ul.ing li::marker { color: var(--gold); }
+  .why { color: var(--cocoa); opacity: .8; font-size: 15px; line-height: 1.5; margin: 0 0 10px; }
+  .tip { font-size: 13px; color: var(--muted); margin: 8px 0 0; line-height: 1.45; }
+
+  .error { background: #f8e4d6; color: #8a3516; border-radius: 16px; padding: 12px 14px;
+    font-size: 14px; margin-bottom: 16px; border: 1px solid #efc7ae; }
+  .status { text-align: center; color: var(--muted); padding: 18px; font-weight: 600; }
+  .spinner { width: 30px; height: 30px; margin: 0 auto 10px; border-radius: 50%;
+    border: 3px solid var(--line); border-top-color: var(--terracotta);
+    animation: spin 1s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .fab {
+    position: fixed; left: 0; right: 0; bottom: 0; padding: 14px 16px;
+    padding-bottom: calc(env(safe-area-inset-bottom) + 14px);
+    background: rgba(245,236,221,.94); backdrop-filter: blur(10px);
+    border-top: 1px solid var(--line);
+  }
+  .fab .btn { max-width: 640px; margin: 0 auto; display: block; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <svg class="brand-mark" viewBox="0 0 512 512" aria-hidden="true">
+      <path d="M136 400 V240 A120 120 0 0 1 376 240 V400 Z" fill="#f6efe4"/>
+      <polygon points="256,150 200,240 312,240" fill="#7d9a7a"/>
+      <polygon points="256,190 190,300 322,300" fill="#7d9a7a"/>
+      <polygon points="256,230 176,350 336,350" fill="#7d9a7a"/>
+      <rect x="240" y="350" width="32" height="24" fill="#8a5a3c"/>
+      <polygon points="256,96 266,120 292,120 271,136 279,160 256,145 233,160 241,136 220,120 246,120" fill="#d9a441"/>
+    </svg>
+    <h1>Pfännchen <em>Ideas</em></h1>
+  </div>
+  <button class="btn icon-only" id="toggleSettings" aria-label="Settings">⚙︎</button>
+</header>
+
+<main>
+  <section class="card" id="settings" hidden>
+    <h2>Settings</h2>
+    <label class="label" for="provider">AI provider</label>
+    <select id="provider">
+      <option value="claude">Anthropic Claude</option>
+      <option value="groq">Groq</option>
+    </select>
+    <div style="margin-top:12px">
+      <label class="label" for="apiKey">Anthropic API key</label>
+      <input type="password" id="apiKey" placeholder="sk-ant-…" autocomplete="off">
+    </div>
+    <div style="margin-top:12px">
+      <label class="label" for="groqKey">Groq API key</label>
+      <input type="password" id="groqKey" placeholder="gsk_…" autocomplete="off">
+    </div>
+    <div style="margin-top:12px">
+      <label class="label" for="groqModel">Groq model ID</label>
+      <input id="groqModel" placeholder="qwen/qwen3.6-27b" autocomplete="off" autocapitalize="off">
+    </div>
+    <p class="tip">Stored only on this iPhone. Anthropic keys: console.anthropic.com. Groq keys: console.groq.com.</p>
+  </section>
+
+  <section class="card">
+    <h2>Show your table</h2>
+    <div class="row">
+      <button class="btn accent" id="camBtn">📷 Take photo</button>
+      <button class="btn secondary" id="libBtn">🖼 Photos</button>
+    </div>
+    <input type="file" id="camInput" accept="image/*" capture="environment" hidden>
+    <input type="file" id="libInput" accept="image/*" multiple hidden>
+    <div class="thumbs" id="thumbs"></div>
+  </section>
+
+  <section class="card">
+    <h2>Or list what you have</h2>
+    <textarea id="listInput" placeholder="potatoes, bacon, eggs, cheese, mushrooms, pineapple, ham…"></textarea>
+    <p class="tip">Separate with commas or new lines. Photos and list can be combined.</p>
+  </section>
+
+  <section class="card">
+    <h2>Setup</h2>
+    <div class="row">
+      <div>
+        <label class="label" for="pans">Number of pans</label>
+        <select id="pans">
+          <option>4</option><option>5</option><option selected>6</option><option>7</option><option>8</option>
+        </select>
+      </div>
+      <div>
+        <label class="label" for="notes">Guest notes</label>
+        <input id="notes" placeholder="e.g. 1 vegetarian, no pork">
+      </div>
+    </div>
+  </section>
+
+  <div id="results"></div>
+</main>
+
+<div class="fab">
+  <button class="btn accent" id="goBtn">✦ Create pan ideas</button>
+</div>
+
+<script>
+
+const SYSTEM = `You are a raclette expert. At a raclette dinner, each guest melts cheese in a small pan
+and cooks bite-sized pieces of food in it, then eats them with bread or potatoes. Good pan
+combinations use 2 to 5 ingredients, cut small, cooked in about 5 minutes, often with a melted cheese layer.
+Always reply with JSON only: no preamble, no markdown fences.`;
+
+const state = { images: [], items: [], suggestions: [], busy: false, msg: '', error: null };
+const $ = id => document.getElementById(id);
+
+function el(tag, props = {}, ...kids) {
+  const n = document.createElement(tag);
+  Object.assign(n, props);
+  kids.forEach(k => n.append(k));
+  return n;
+}
+
+/* ---------- Settings ---------- */
+$('provider').value = localStorage.getItem('raclette.provider') || 'claude';
+$('provider').onchange = e => localStorage.setItem('raclette.provider', e.target.value);
+$('apiKey').value = localStorage.getItem('raclette.apiKey') || '';
+$('apiKey').onchange = e => localStorage.setItem('raclette.apiKey', e.target.value.trim());
+$('groqKey').value = localStorage.getItem('raclette.groqKey') || '';
+$('groqKey').onchange = e => localStorage.setItem('raclette.groqKey', e.target.value.trim());
+$('groqModel').value = localStorage.getItem('raclette.groqModel') || '';
+$('groqModel').onchange = e => localStorage.setItem('raclette.groqModel', e.target.value.trim());
+$('settings').hidden = !!(localStorage.getItem('raclette.apiKey') || localStorage.getItem('raclette.groqKey'));
+$('toggleSettings').onclick = () => { $('settings').hidden = !$('settings').hidden; };
+
+/* ---------- Photos ---------- */
+$('camBtn').onclick = () => $('camInput').click();
+$('libBtn').onclick = () => $('libInput').click();
+$('camInput').onchange = $('libInput').onchange = async e => {
+  const files = [...e.target.files];
+  e.target.value = '';
+  for (const f of files) state.images.push(await shrink(f));
+  renderThumbs();
+};
+
+// Resize to max 1280px JPEG so uploads stay small and fast on mobile data
+async function shrink(file, maxSide = 1280) {
+  const url = URL.createObjectURL(file);
+  const img = await new Promise((res, rej) => {
+    const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url;
+  });
+  const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+  const c = document.createElement('canvas');
+  c.width = Math.round(img.width * scale);
+  c.height = Math.round(img.height * scale);
+  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+  URL.revokeObjectURL(url);
+  return c.toDataURL('image/jpeg', 0.85);
+}
+
+function renderThumbs() {
+  $('thumbs').replaceChildren(...state.images.map(src => el('img', { src })));
+}
+
+/* ---------- API ---------- */
+// Model choice: change these if your provider releases newer models
+// Check current Groq vision model IDs at console.groq.com/docs/vision
+const PROVIDERS = {
+  claude: { keyStore: 'raclette.apiKey', model: 'claude-sonnet-5-6' },
+  groq:   { keyStore: 'raclette.groqKey', model: 'qwen/qwen3.6-27b' }
+};
+
+function modelFor(provider) {
+  const custom = provider === 'groq' ? localStorage.getItem('raclette.groqModel') : '';
+  return custom || PROVIDERS[provider].model;
+}
+
+async function callModel(content, maxTokens) {
+  const provider = localStorage.getItem('raclette.provider') || 'claude';
+  const cfg = PROVIDERS[provider];
+  const model = modelFor(provider);
+  const key = localStorage.getItem(cfg.keyStore);
+  if (!key) throw new Error(`Add your ${provider === 'groq' ? 'Groq' : 'Anthropic'} API key in Settings first (⚙︎).`);
+
+  let text;
+  if (provider === 'claude') {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+        'x-api-key': key,
+        'anthropic-version': '2023-06-01',
+        'anthropic-dangerous-direct-browser-access': 'true'
+      },
+      body: JSON.stringify({ model, max_tokens: maxTokens, system: SYSTEM,
+        messages: [{ role: 'user', content }] })
+    });
+    if (res.status === 401) throw new Error('The API key was rejected. Check it in Settings.');
+    if (!res.ok) {
+      const detail = await res.text();
+      throw new Error(`API error ${res.status}: ${detail.slice(0, 200)}`);
+    }
+    const data = await res.json();
+    text = data.content.filter(b => b.type === 'text').map(b => b.text).join('');
+  } else {
+    // Groq uses the OpenAI format: images become image_url parts
+    const parts = content.map(b => b.type === 'image'
+      ? { type: 'image_url', image_url: { url: `data:${b.source.media_type};base64,${b.source.data}` } }
+      : b);
+    const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', authorization: `Bearer ${key}` },
+      body: JSON.stringify({ model, max_tokens: maxTokens,
+        messages: [{ role: 'system', content: SYSTEM }, { role: 'user', content: parts }] })
+    });
+    if (res.status === 401) throw new Error('The Groq key was rejected. Check it in Settings.');
+    if (!res.ok) {
+      const detail = await res.text();
+      throw new Error(`Groq error ${res.status} (model "${model}"): ${detail.slice(0, 200)}`);
+    }
+    const data = await res.json();
+    text = data.choices[0].message.content;
+  }
+
+  const match = text.match(/\{[\s\S]*\}/);
+  if (!match) throw new Error('Could not read the answer. Please try again.');
+  return JSON.parse(match[0]);
+}
+
+async function analyzeImages() {
+  const found = [];
+  // Groq accepts at most 5 images per request, so send photos in batches of 5
+  for (let i = 0; i < state.images.length; i += 5) {
+    const batch = state.images.slice(i, i + 5);
+    const content = batch.map(d => ({
+      type: 'image',
+      source: { type: 'base64', media_type: 'image/jpeg', data: d.split(',')[1] }
+    }));
+    content.push({
+      type: 'text',
+      text: 'These are photos of a raclette table. List every food ingredient you can see that could go into a small raclette pan (cheese, meats, vegetables, fruit, potatoes, bread, eggs, sauces, etc.). Ignore plates, pans, and people. Return JSON only: {"items":["..."]}'
+    });
+    const r = await callModel(content, 800);
+    found.push(...(r.items || []));
+  }
+  return found;
+}
+
+async function suggest() {
+  const pans = Number($('pans').value);
+  const notes = $('notes').value.trim() || 'none';
+  const text = `Ingredients available on the table: ${state.items.join(', ')}.
+Number of pans: ${pans}. Guest notes: ${notes}.
+
+Propose ${pans + 2} different pan combinations. Each pan uses 2 to 5 of the available ingredients
+(basics like salt, pepper, butter, oil and herbs are always fine). Give every combination a creative
+name and a theme, e.g. "Alpine Classic", "Hawaiian Night", "Breakfast in Bed", "Vegetarian Garden".
+Vary the themes and ingredients. Respect the guest notes.
+
+Return JSON only: {"suggestions":[{"name":"","theme":"","ingredients":["..."],"why":"one short sentence","cook_tip":"one short tip"}]}`;
+  const r = await callModel([{ type: 'text', text }], 2500);
+  state.suggestions = r.suggestions || [];
+}
+
+/* ---------- Flow ---------- */
+const parseList = txt => txt.split(/[,\n;]+/).map(s => s.trim()).filter(Boolean);
+
+function addItems(list) {
+  for (const raw of list) {
+    const name = String(raw).trim();
+    if (name && !state.items.some(i => i.toLowerCase() === name.toLowerCase())) state.items.push(name);
+  }
+}
+
+function setBusy(on, msg = '') {
+  state.busy = on; state.msg = msg;
+  $('goBtn').disabled = on;
+  render();
+}
+
+async function run() {
+  state.error = null;
+  const typed = parseList($('listInput').value);
+  const hasImages = state.images.length > 0;
+
+  if (!hasImages && !typed.length && !state.items.length) {
+    state.error = 'Take a photo or list some ingredients first.';
+    return render();
+  }
+
+  setBusy(true, 'Looking at your table…');
+  try {
+    if (hasImages) {
+      addItems(await analyzeImages());
+      state.images = []; renderThumbs();
+    }
+    addItems(typed);
+    $('listInput').value = '';
+    setBusy(true, 'Thinking up pan combinations…');
+    await suggest();
+  } catch (err) {
+    state.error = err.message;
+  } finally {
+    setBusy(false);
+  }
+}
+
+async function resuggest() {
+  state.error = null;
+  setBusy(true, 'Thinking up pan combinations…');
+  try { await suggest(); }
+  catch (err) { state.error = err.message; }
+  finally { setBusy(false); }
+}
+
+$('goBtn').onclick = run;
+
+/* ---------- Rendering ---------- */
+const GARLAND = () => el('svg', { className: 'divider', viewBox: '0 0 120 10', innerHTML:
+  '<path d="M0 2 Q30 12 60 2 T120 2" fill="none" stroke="#7d9a7a" stroke-width="1.2"/>' +
+  '<circle cx="15" cy="7" r="2.2" fill="#d9a441"/><circle cx="45" cy="8" r="2.2" fill="#c95c2e"/>' +
+  '<circle cx="75" cy="8" r="2.2" fill="#d9a441"/><circle cx="105" cy="7" r="2.2" fill="#c95c2e"/>' });
+
+function render() {
+  const box = $('results');
+  box.replaceChildren();
+
+  if (state.error) box.append(el('div', { className: 'error', textContent: state.error }));
+
+  if (state.busy) {
+    box.append(el('div', { className: 'status' }, el('div', { className: 'spinner' }), state.msg));
+  }
+
+  if (state.items.length) {
+    const chips = el('div', { className: 'chips' });
+    state.items.forEach((item, i) => chips.append(el('span', { className: 'chip' },
+      item,
+      el('button', { textContent: '×', title: 'Remove', onclick: () => { state.items.splice(i, 1); render(); } })
+    )));
+
+    const addInput = el('input', { placeholder: 'Add item…' });
+    const addItem = () => { addItems([addInput.value]); render(); };
+    addInput.onkeydown = e => { if (e.key === 'Enter') addItem(); };
+
+    box.append(el('section', { className: 'card' },
+      el('h2', { textContent: `Ingredients (${state.items.length})` }),
+      chips,
+      el('div', { className: 'row', style: 'margin-top:14px' },
+        addInput,
+        el('button', { className: 'btn small secondary shrink', textContent: 'Add', onclick: addItem })
+      ),
+      el('p', { className: 'tip', textContent: 'Remove or add items, then suggest again.' }),
+      el('div', { style: 'margin-top:14px' },
+        el('button', {
+          className: 'btn secondary',
+          textContent: state.suggestions.length ? 'Suggest again' : 'Suggest pans',
+          disabled: state.busy,
+          onclick: resuggest
+        })
+      )
+    ));
+  }
+
+  state.suggestions.forEach((s, i) => box.append(el('article', { className: 'card arch' },
+    el('div', { className: 'theme', textContent: s.theme || `Pan ${i + 1}` }),
+    el('h3', { textContent: s.name || `Pan ${i + 1}` }),
+    GARLAND(),
+    el('ul', { className: 'ing' }, ...(s.ingredients || []).map(x => el('li', { textContent: x }))),
+    s.why ? el('p', { className: 'why', textContent: s.why }) : '',
+    s.cook_tip ? el('p', { className: 'tip', textContent: '✦ ' + s.cook_tip }) : ''
+  )));
+}
+
+render();
+
+/* ---------- PWA ---------- */
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
